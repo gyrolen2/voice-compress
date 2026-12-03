@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#193e36">
+  <meta name="description" content="Record, compress and compare short speech using Codec 2.">
+  <meta name="qualia-dashboard" content="1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Voice size test</title>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◖◗</span><span>VOICE SIZE TEST</span></div>
+      <h1>Hear the difference.</h1>
+      <p>Record an expression, then listen to what survives under 500 bytes.</p>
+    </header>
+    <div id="notice" class="notice" role="status" aria-live="polite">Preparing Codec 2…</div>
+    <section aria-labelledby="record-title">
+      <div class="section-heading"><span class="step">01</span><h2 id="record-title">Make a recording</h2></div>
+      <p class="small">Speak one expression clearly. Recording stops after five seconds.</p>
+      <div class="record-row"><button id="record" class="primary" disabled>Record</button><span id="timer" class="timer">0.0 / 5.0 sec</span></div>
+      <div class="or"><span>or use an existing recording</span></div>
+      <label class="upload">Choose audio file<input id="audio-file" class="file-input" type="file" accept="audio/*"></label>
+      <p class="small">Only the first five seconds will be used. No automatic silence trimming.</p>
+    </section>
+    <section id="results" hidden aria-labelledby="compare-title">
+      <div class="section-heading"><span class="step">02</span><h2 id="compare-title">Compare the sound</h2></div>
+      <div class="size-line"><div><span class="eyebrow">COMPRESSED FILE</span><div><strong id="size">—</strong><span class="size-unit"> bytes</span></div></div><span id="verdict" class="verdict"></span></div>
+      <p id="size-detail" class="small"></p>
+      <div class="playback"><label for="original">Original</label><audio id="original" controls preload="metadata"></audio></div>
+      <div class="playback"><label for="decoded">Codec 2 · 700C</label><audio id="decoded" controls preload="metadata"></audio></div>
+      <label class="enhance-option"><input id="enhance-playback" type="checkbox" checked> Clearer playback</label>
+      <p class="small">Reduces low rumble and boosts quiet playback. Turn off to hear the unaltered decoded audio. The saved files are unchanged.</p>
+      <div class="downloads"><a id="download-compressed" class="secondary" download="voice-test.c2p">Save compressed file</a><a id="download-decoded" class="text-link" download="voice-test-decoded.wav">Save decoded audio</a></div>
+      <p class="small">The compressed file uses this app’s compact format; it is not a standard audio file. Open it with this app to play it again.</p>
+    </section>
+    <section aria-labelledby="open-title">
+      <div class="section-heading"><span class="step">03</span><h2 id="open-title">Open a saved test</h2></div>
+      <p class="small">Reopen a compressed <code>.c2p</code> file made by this app.</p>
+      <label class="upload">Choose compressed file<input id="packed-file" class="file-input" type="file" accept=".c2p,application/octet-stream"></label>
+    </section>
+    <aside><strong>Your recordings stay on this device.</strong> This app does not upload them. Audio is kept in memory until you leave or make a new recording; saving a file is your choice. Use only recordings you have permission to use.</aside>
+    <details><summary>About this test</summary><p>Codec 2 700C is a low-bitrate speech codec. The sound will be altered; listen with people who know the language to judge whether words and important distinctions remain recognisable.</p><p>The byte count includes a six-byte header and all compressed audio. It does not include the app, codec, downloaded WAV, transport overhead, or a shared vocabulary. This test is not an archival replacement for the original recording.</p><p>For microphone access and installation, open this page from an HTTPS address in your phone’s browser. After a successful first load, it can work offline.</p><p><a href="https://github.com/drowe67/codec2">Codec 2 project</a> · <a href="./README.md">Setup and attribution</a></p></details>
+    <button id="install" class="install" hidden>Install app</button>
+    <p class="footer">On iPhone: Share → Add to Home Screen. On Android: use Install app or your browser’s menu.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
