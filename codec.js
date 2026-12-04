@@ -1,4 +1,4 @@
-import createCodec2Module from './vendor/codec2.mjs';
+import createCodec2Module from './codec2.mjs';
 
 const MODE_700C = 8;
 const SAMPLES_PER_FRAME = 320;
