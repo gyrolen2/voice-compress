@@ -175,7 +175,7 @@ ui.install.addEventListener('click', async () => { if (!installPrompt) return; a
 if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('Offline support unavailable:', error));
 setBusy(true);
 try {
-  const module = await import('./codec/codec.js');
+  const module = await import('./codec.js');
   codec = await module.createCodec();
   notice(window.isSecureContext ? 'Ready. Allow microphone access when prompted.' : 'Open this app over HTTPS to use the microphone.');
 } catch (error) { showError(new Error(`The speech codec could not start: ${error.message}`)); }
