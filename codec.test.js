@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCodec } from './codec.js';
-import createCodec2Module from './vendor/codec2.mjs';
+import createCodec2Module from './codec2.mjs';
 
 const codec = await createCodec();
 const reference = await createCodec2Module();
